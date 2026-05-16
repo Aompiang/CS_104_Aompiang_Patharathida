@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3">รายการสัตว์เลี้ยง</h1>
+    <p class="text-muted mb-0">จัดการข้อมูลสัตว์เลี้ยงของร้าน Pet Shop</p>
+  </div>
+  <a href="{{ url_for('create_pet') }}" class="btn btn-success">เพิ่มสัตว์เลี้ยงใหม่</a>
+</div>
+
+<div class="table-responsive">
+  <table class="table table-hover table-bordered align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>ชื่อ</th>
+        <th>ประเภท</th>
+        <th>ผู้จัดหา</th>
+        <th>อายุ (เดือน)</th>
+        <th>ราคา (บาท)</th>
+        <th>สถานะ</th>
+        <th>วันที่เพิ่ม</th>
+        <th class="text-center">การจัดการ</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for pet in pets %}
+      <tr>
+        <td>{{ pet['pet_id'] }}</td>
+        <td>{{ pet['name'] }}</td>
+        <td>{{ pet['category_name'] or '-' }}</td>
+        <td>{{ pet['supplier_name'] or '-' }}</td>
+        <td>{{ pet['age_months'] }}</td>
+        <td>{{ '%.2f'|format(pet['price']) }}</td>
+        <td>{{ pet['status'] }}</td>
+        <td>{{ pet['created_at'][:10] }}</td>
+        <td class="text-nowrap text-center">
+          <a href="{{ url_for('edit_pet', pet_id=pet['pet_id']) }}" class="btn btn-sm btn-primary">แก้ไข</a>
+          <form action="{{ url_for('delete_pet', pet_id=pet['pet_id']) }}" method="post" class="d-inline-block" onsubmit="return confirm('ต้องการลบสัตว์เลี้ยงนี้หรือไม่?');">
+            <button type="submit" class="btn btn-sm btn-danger">ลบ</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="9" class="text-center py-4">ยังไม่มีข้อมูลสัตว์เลี้ยง</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
